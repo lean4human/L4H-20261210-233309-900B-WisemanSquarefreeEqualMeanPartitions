@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The integer $n$ satisfies $n>1$ and is squarefree, meaning that the square of no prime divides $n$.",
+      "id": "squarefree-domain",
+      "lean_fragment": "∀ n : ℕ, 1 < n → Squarefree n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Represent a partition by a finite set $D$ of distinct positive parts and positive integer multiplicities $m(d)$ for $d\\in D$.",
+      "id": "partition-representation",
+      "lean_fragment": "∀ D : Finset ℕ, ∀ m : ℕ → ℕ,\n    (∀ d ∈ D, 0 < d) → (∀ d ∈ D, 0 < m d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a partition of a positive integer, both $M$ and $k$ are positive. The two means are $n/M$ and $M/k$, so their equality is equivalent to $nk=M^2$.",
+      "id": "mean-equivalence",
+      "lean_fragment": "n * D.card = (∑ d ∈ D, m d) ^ 2 → False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{d\\in D}d\\,m(d)=n\\quad\\Longrightarrow\\quad nk\\ne M^2.$$",
+      "id": "weighted-total-and-exclusion",
+      "lean_fragment": "(∑ d ∈ D, d * m d) = n → n * D.card = (∑ d ∈ D, m d) ^ 2 → False",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f70ab9c1fc117d6e1c92b9f1e11f7ca2ca07b59a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes every partition by its distinct positive parts and their positive multiplicities. Clearing the two positive denominators converts equality of the means into an equivalent equality of whole numbers, which the target rules out.",
+      "credit": "Gus Wiseman proposed the conjecture in the comments of OEIS A360070, which credits him on January 27, 2023. Alois P. Heinz extended the table on January 29, 2023. Trureturing records the later formal proof in Theorem 1.2 of its Blueprint.",
+      "motivation": "Wiseman asked whether a squarefree integer greater than one can have a partition whose mean part size equals the mean of the multiplicities of its distinct parts.",
+      "statement": "Prove Gus Wiseman's conjecture in OEIS A360070 that no term greater than one is squarefree.\n\nIn other words, for every squarefree integer $n>1$, there is no integer partition of $n$ in which the arithmetic mean of all parts equals the arithmetic mean of the multiplicities of its distinct parts.\n\nRepresent a partition by a finite set $D$ of distinct positive parts and positive integer multiplicities $m(d)$ for $d\\in D$. Write $M=\\sum_{d\\in D}m(d)$ for the number of parts, counting repetitions, and $k=|D|$ for the number of distinct parts. Prove that\n\n$$\\sum_{d\\in D}d\\,m(d)=n\\quad\\Longrightarrow\\quad nk\\ne M^2.$$\n\nFor a partition of a positive integer, both $M$ and $k$ are positive. The two means are $n/M$ and $M/k$, so their equality is equivalent to $nk=M^2$.",
+      "title": "Wiseman’s conjecture on squarefree numbers and partitions with equal means (OEIS A360070)"
+    },
+    "zh": {
+      "contribution": "Lean 用不同正整数部件组成的有限集合及其正整数重数表示任意分拆。两个均值的分母均为正，清除分母后得到等价的整数等式。目标断言该等式在原猜想的假设下不成立。",
+      "credit": "Gus Wiseman 在 OEIS A360070 的评论中提出猜想，条目记录的署名日期为二零二三年一月二十七日。Alois P. Heinz 于同月二十九日补充了数列表。Trureturing 后来在 Blueprint 的定理 1.2 登记了形式化证明。",
+      "motivation": "Gus Wiseman 问，大于一的无平方因子整数能否有一种整数分拆，使计入重复的所有部件的算术平均数与不同部件各自重数的算术平均数相等。",
+      "statement": "证明 Gus Wiseman 在 OEIS A360070 中提出的猜想，即该数列中大于一的项都不是无平方因子数。\n\n等价地，对每个无平方因子整数 $n>1$，不存在这样的整数分拆，使全部部件的算术平均数与各个不同部件的重数的算术平均数相等。\n\n将整数分拆表示为不同正整数部件的有限集合 $D$，以及每个 $d\\in D$ 对应的正整数重数 $m(d)$。令 $M=\\sum_{d\\in D}m(d)$ 表示计入重复的部件总数，令 $k=|D|$ 表示不同部件的数量。证明\n\n$$\\sum_{d\\in D}d\\,m(d)=n\\quad\\Longrightarrow\\quad nk\\ne M^2.$$\n\n正整数的分拆满足 $M$ 和 $k$ 均为正数。上述两个平均数分别为 $n/M$ 和 $M/k$，故二者相等当且仅当 $nk=M^2$。",
+      "title": "Wiseman 关于无平方因子数与等均值整数分拆的猜想（OEIS A360070）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-233309-900B-WisemanSquarefreeEqualMeanPartitions",
+  "review_scope": {
+    "boundary_cases": "The single-part partition of one has both means equal to one, as reflected by the first sequence term. Empty support is excluded by the positive weighted total.",
+    "correspondence": {
+      "conclusion": "The two arithmetic means cannot coincide. The Lean implication to false excludes precisely the equality after clearing denominators.",
+      "correspondence": "A partition gives a finite support and multiplicities, which in turn reconstruct the partition. The counts of parts and distinct parts are positive, so the equality of means can be tested by reversible cross multiplication.",
+      "definitions": "A partition is represented by a finite set of distinct positive part sizes with their positive multiplicities. Its total is the weighted sum of its part sizes.",
+      "hypotheses": "The total is squarefree and greater than one, the part sizes and their multiplicities are positive, and the weighted sum equals that total.",
+      "reviewer": "site-review-sm1WdddcmmJJuhQt_jTE_GlN6QzjEDVoBNFDOACqh_U",
+      "scope": "This is the full conjecture in the comments of OEIS A360070 over all its eligible totals and all their partitions. The Trureturing Blueprint records the later formal proof in Theorem 1.2.",
+      "source_statement": "The comments of OEIS A360070 assert that no term greater than one is squarefree. Membership means that a partition has equal means of its parts and of its distinct-part multiplicities."
+    },
+    "dependencies": "The target uses Mathlib for natural numbers, squarefreeness and finite sums. Clearing positive denominators gives the source equivalence. The separate solution cites the fixed Trureturing declaration.",
+    "domains": "Lean quantifies over natural-number totals, finite sets of natural-number part sizes and natural-valued multiplicity functions. The two means use rational arithmetic.",
+    "nonvacuity": "There are squarefree totals greater than one and each has a one-part partition. The source example for twenty supplies a direct check of the two mean definitions.",
+    "preparer": "site-publication-f70ab9c1fc117d6e1c92b9f1e11f7ca2ca07b59a",
+    "reviewer": "site-review-sm1WdddcmmJJuhQt_jTE_GlN6QzjEDVoBNFDOACqh_U",
+    "source_sha256": "31d866448d7a26016b4318fcf80ce55dacec522dab42063f00117acc3fc70484",
+    "target_digest": "a3951dff1806f23c9f2188e3fa87c5fbfbee4bebdf98abd3ffd1e4b25b9e7157"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A360070, COMMENTS (conjecture), sequence authored January 27, 2023",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman posed the conjecture in OEIS A360070. Trureturing records a formal proof in Theorem 1.2 of Squarefree Numbers Have No Partition Whose Parts and Multiplicities Agree in Mean. Alois P. Heinz extended the sequence table on January 29, 2023.",
+    "revision": "f70ab9c1fc117d6e1c92b9f1e11f7ca2ca07b59a",
+    "sha256": "31d866448d7a26016b4318fcf80ce55dacec522dab42063f00117acc3fc70484"
+  },
+  "source_digest": "31d866448d7a26016b4318fcf80ce55dacec522dab42063f00117acc3fc70484",
+  "sources": {
+    "README.md": {
+      "sha256": "31d866448d7a26016b4318fcf80ce55dacec522dab42063f00117acc3fc70484"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n → Squarefree n → ∀ D : Finset ℕ, ∀ m : ℕ → ℕ,\n    (∀ d ∈ D, 0 < d) → (∀ d ∈ D, 0 < m d) →\n    (∑ d ∈ D, d * m d) = n → n * D.card = (∑ d ∈ D, m d) ^ 2 → False\n",
+    "state": "preparing",
+    "target_digest": "a3951dff1806f23c9f2188e3fa87c5fbfbee4bebdf98abd3ffd1e4b25b9e7157"
+  },
+  "target_id": "proposition"
+}
