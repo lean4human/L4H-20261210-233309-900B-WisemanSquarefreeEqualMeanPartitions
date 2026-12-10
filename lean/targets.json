@@ -24,6 +24,30 @@
           "value": "这一排除性结论将无平方因子性与整数分拆的重数及不同部件联系起来。均值相等的条件可化为关于部件数量的算术约束。"
         }
       },
+      "review": {
+        "boundary_cases": "The single-part partition of one has both means equal to one, as reflected by the first sequence term. Empty support is excluded by the positive weighted total.",
+        "correspondence": {
+          "conclusion": "The two arithmetic means cannot coincide. The Lean implication to false excludes precisely the equality after clearing denominators.",
+          "correspondence": "A partition gives a finite support and multiplicities, which in turn reconstruct the partition. The counts of parts and distinct parts are positive, so the equality of means can be tested by reversible cross multiplication.",
+          "definitions": "A partition is represented by a finite set of distinct positive part sizes with their positive multiplicities. Its total is the weighted sum of its part sizes.",
+          "hypotheses": "The total is squarefree and greater than one, the part sizes and their multiplicities are positive, and the weighted sum equals that total.",
+          "reviewer": "site-review-sm1WdddcmmJJuhQt_jTE_GlN6QzjEDVoBNFDOACqh_U",
+          "scope": "This is the full conjecture in the comments of OEIS A360070 over all its eligible totals and all their partitions. The Trureturing Blueprint records the later formal proof in Theorem 1.2.",
+          "source_statement": "The comments of OEIS A360070 assert that no term greater than one is squarefree. Membership means that a partition has equal means of its parts and of its distinct-part multiplicities."
+        },
+        "dependencies": "The target uses Mathlib for natural numbers, squarefreeness and finite sums. Clearing positive denominators gives the source equivalence. The separate solution cites the fixed Trureturing declaration.",
+        "domains": "Lean quantifies over natural-number totals, finite sets of natural-number part sizes and natural-valued multiplicity functions. The two means use rational arithmetic.",
+        "evidence": {
+          "audit_sha256": "bf01ceb639cc18c684dbab1ac1246643354b578d61c0d0b74cc5f4b105496862",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0671a0c01a120e93e11ad10b9a4c817897f3f1bb4706bc388f61a456b25cacc7"
+        },
+        "nonvacuity": "There are squarefree totals greater than one and each has a one-part partition. The source example for twenty supplies a direct check of the two mean definitions.",
+        "preparer": "site-publication-f70ab9c1fc117d6e1c92b9f1e11f7ca2ca07b59a",
+        "reviewer": "site-review-sm1WdddcmmJJuhQt_jTE_GlN6QzjEDVoBNFDOACqh_U",
+        "source_sha256": "31d866448d7a26016b4318fcf80ce55dacec522dab42063f00117acc3fc70484",
+        "target_digest": "a3951dff1806f23c9f2188e3fa87c5fbfbee4bebdf98abd3ffd1e4b25b9e7157"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "f70ab9c1fc117d6e1c92b9f1e11f7ca2ca07b59a",
         "sha256": "31d866448d7a26016b4318fcf80ce55dacec522dab42063f00117acc3fc70484"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a3951dff1806f23c9f2188e3fa87c5fbfbee4bebdf98abd3ffd1e4b25b9e7157"
     }
   }
