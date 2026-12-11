@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One is squarefree and the singleton partition of one has both means equal to one. The strict bound retains this source exception.",
+      "clause": "squarefree-domain",
+      "conclusion": "The exclusion applies at every squarefree total greater than one, exactly the domain specified by the conjecture.",
+      "definitions": "For natural numbers, squarefreeness means that the square of no prime divides the number.",
+      "dependencies": "The target uses the natural-number instance of the Mathlib squarefree predicate and the strict natural-number order.",
+      "hypotheses": "The strict lower bound and squarefreeness both remain in force for every proposed partition of the total.",
+      "nonvacuity": "The domain includes two, which is squarefree and has an ordinary partition with one part of size two.",
+      "quantifiers": "The outer universal quantifier ranges over every natural number, including all squarefree integers greater than one.",
+      "scope_and_credit": "The cutoff and the squarefree hypothesis come from the conjecture in the comments of Gus Wiseman’s OEIS A360070.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty support has weighted total zero, which is excluded. A singleton support has one multiplicity in the second mean.",
+      "clause": "partition-representation",
+      "conclusion": "Every positive integer partition is covered, including repetitions, and each different part contributes one multiplicity to the second mean.",
+      "definitions": "The set lists distinct part sizes and the multiplicity of each size gives its number of occurrences. Values off the set are ignored.",
+      "dependencies": "Mathlib finite sets give distinct elements, finite sums over their members and a well-defined cardinality.",
+      "hypotheses": "Every size in the set and its multiplicity must be positive. The weighted total selects the partitions of the prescribed number.",
+      "nonvacuity": "Every ordinary integer partition yields such data. A singleton support with multiplicity one represents a one-part partition.",
+      "quantifiers": "For each eligible total the target ranges over every finite set of natural numbers and every natural-valued multiplicity function.",
+      "scope_and_credit": "The source definition and its partition of twenty fix how to count repeated parts and how to average the distinct-part multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty support would give zero divisors in the means, and the positive total rules it out before clearing denominators.",
+      "clause": "mean-equivalence",
+      "conclusion": "The rational means agree exactly when the total times the support cardinality equals the square of the sum of multiplicities. Lean excludes this equality.",
+      "definitions": "The sum of the multiplicities counts all parts and the set cardinality counts distinct parts. The respective means divide the total by the first count and the first count by the second.",
+      "dependencies": "Clearing the two positive denominators preserves equality in both directions and yields an equality of products of natural numbers.",
+      "hypotheses": "The positive weighted total makes the support nonempty, and positive multiplicities then make the sum of the multiplicities positive.",
+      "nonvacuity": "The source partition of twenty has five distinct part sizes and ten parts with repetitions, so both rational means are two.",
+      "quantifiers": "The arithmetic equivalence is valid for each partition satisfying the hypotheses for the arbitrary chosen total.",
+      "scope_and_credit": "The source example demonstrates the interpretation of the means. The same equivalence appears in Definition 1.1 of the Trureturing Blueprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is incompatible with the strict lower bound, and one lies outside the conjecture. Every eligible singleton partition is covered.",
+      "clause": "weighted-total-and-exclusion",
+      "conclusion": "If the weighted sum is the chosen total, assuming the cleared mean equality implies false. This gives exactly the displayed inequality.",
+      "definitions": "The partition total is the finite sum of the size of each distinct part times its multiplicity.",
+      "dependencies": "The formal statement uses natural-number multiplication, squaring and finite sums. Positive part counts justify its equivalence to the means assertion.",
+      "hypotheses": "The weighted sum must equal the chosen total, with the domain and positivity conditions still applying.",
+      "nonvacuity": "The total constraint is satisfiable, since one part of the same size realizes any eligible total.",
+      "quantifiers": "The implication applies to every proposed support and multiplicity for every squarefree natural number greater than one.",
+      "scope_and_credit": "Wiseman’s conjecture is the full exclusion. The fixed Trureturing theorem proves that universal assertion in the same direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0671a0c01a120e93e11ad10b9a4c817897f3f1bb4706bc388f61a456b25cacc7",
+  "repository": "lean4human/L4H-20261210-233309-900B-WisemanSquarefreeEqualMeanPartitions",
+  "reviewer_operation": "site-review-sm1WdddcmmJJuhQt_jTE_GlN6QzjEDVoBNFDOACqh_U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the definition, comments and example of OEIS A360070 against the entire frozen statement, assumptions and Lean target. The target ranges over every squarefree natural number above one and every positive partition of that total. The two positive counts justify clearing denominators in both directions, which gives exactly the criterion for membership in the sequence. Lean excludes that criterion for all eligible totals. The source comments contain one conjecture, with this full scope, and the fixed Blueprint theorem proves the same assertion.",
+  "source_digest": "31d866448d7a26016b4318fcf80ce55dacec522dab42063f00117acc3fc70484",
+  "target_id": "proposition"
+}
